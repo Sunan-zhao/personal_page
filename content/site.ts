@@ -133,6 +133,7 @@ export const siteConfig: SiteConfig = {
       year: 2026,
       links: {
         arxiv: "https://arxiv.org/abs/2601.19351",
+        code: "https://github.com/Gzh-sustech/PITO",
       },
       tags: ["Turbulence", "Transformer", "Physics-Informed"],
       cover: "/thumbnail/pi-transformer.png",

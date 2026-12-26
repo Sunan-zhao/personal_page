@@ -42,6 +42,7 @@ export const publicationEntries: PublicationEntry[] = [
     type: "J",
     links: [
       { label: "arXiv", href: "https://arxiv.org/abs/2601.19351" },
+      { label: "GitHub", href: "https://github.com/Gzh-sustech/PITO", repo: "Gzh-sustech/PITO" },
     ],
     tags: ["Turbulence", "Transformer", "Physics-Informed"],
     short: "AMS",
