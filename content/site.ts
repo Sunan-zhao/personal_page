@@ -103,7 +103,7 @@ export const siteConfig: SiteConfig = {
   bio: "My research interests focus on AI for fluid mechanics, including physics-informed (PI) approaches and neural operator models.",
   siteUrl: "https://sunanzhao.cfd",
   avatar: "/avatar.jpg",
-  lastUpdated: "2026-10-09",
+  lastUpdated: "2026-12-26",
   sourceUrl: "https://github.com/Sunan-zhao/personal_page",
   location: "[Shenzhen, China]",
   links: {

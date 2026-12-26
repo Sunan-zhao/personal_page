@@ -48,8 +48,8 @@ export const publicationEntries: PublicationEntry[] = [
   },
   {
     id: "P1",
-    title: "Large-eddy simulation nets (LESnets) based on physics-informed neural operator for wall-bounded turbulence",
-    authors: "Sunan Zhao, Yunpeng Wang, Huiyu Yang, Zhihong Guo, Jianchun Wang*",
+    title: "A hybrid framework integrating physics-informed neural operators with conventional methods for turbulence",
+    authors: "Sunan Zhao, Yunpeng Wang, Boyu Fan, Huiyu Yang, Zhihong Guo, Jianchun Wang*",
     year: 2026,
     venue: "arXiv preprint",
     type: "P",
