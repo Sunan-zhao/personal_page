@@ -76,7 +76,7 @@ export function Hero({
               alt={`${name} portrait`}
               width={156}
               height={156}
-              className="h-32 w-32 rounded-full border border-white/10 object-cover shadow-subtle sm:h-36 sm:w-36"
+              className="h-32 w-32 rounded-full border border-white/10 object-cover object-[50%_20%] shadow-subtle sm:h-36 sm:w-36"
               priority
             />
           </div>
