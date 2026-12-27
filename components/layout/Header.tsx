@@ -1,47 +1,25 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { SiteLinks } from "@/content/site";
-import { cn } from "@/lib/utils";
-import { IconLink } from "@/components/ui/IconLink";
-import { DblpIcon, FileIcon, GithubIcon, LinkedinIcon, MailIcon, ScholarIcon } from "../icons";
 import { Tabs } from "./Tabs";
 
-type HeaderProps = {
-  name: string;
-  links: SiteLinks;
-  compact: boolean;
-};
-
-export function Header({ name, links, compact }: HeaderProps) {
-  const items = [
-    { href: links.email, label: "Email", icon: MailIcon },
-    { href: links.cv, label: "CV", icon: FileIcon },
-    { href: links.github, label: "GitHub", icon: GithubIcon },
-    links.scholar ? { href: links.scholar, label: "Scholar", icon: ScholarIcon } : null,
-    links.linkedin ? { href: links.linkedin, label: "LinkedIn", icon: LinkedinIcon } : null,
-    links.dblp ? { href: links.dblp, label: "DBLP", icon: DblpIcon } : null,
-  ].filter(Boolean) as { href: string; label: string; icon: React.ComponentType<{ className?: string }> }[];
-
+export function Header({ name }: { name: string }) {
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 border-b border-white/5 transition-all duration-300",
-        compact ? "bg-surface/90 backdrop-blur-md py-2" : "bg-surface/70 backdrop-blur-sm py-4",
-      )}
-    >
-      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-6">
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link href="#home" className="flex items-center gap-2 text-white no-underline focus-ring">
-            <Image src="/logo.png" alt="Logo" width={32} height={32} className="h-8 w-auto object-contain" priority />
-            <span className="text-sm font-semibold tracking-tight text-slate-100">{name}</span>
-          </Link>
-        </div>
-        <div className="flex w-full justify-end sm:w-auto">
-          <Tabs compact={compact} />
-        </div>
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-surface/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[928px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3 sm:px-6 sm:py-4">
+        <a
+          href="#home"
+          className="flex min-h-10 items-center gap-3 text-white no-underline focus-ring"
+        >
+          <Image
+            src="/logo.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-7 w-auto object-contain"
+            priority
+          />
+          <span className="text-sm font-medium tracking-tight">{name}</span>
+        </a>
+        <Tabs />
       </div>
     </header>
   );

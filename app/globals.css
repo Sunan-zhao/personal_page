@@ -29,13 +29,13 @@ body {
   }
 
   a {
-    @apply text-slate-100 underline decoration-slate-500/60 decoration-2 underline-offset-4 transition hover:decoration-sky-300;
+    @apply text-slate-100 underline decoration-slate-500/60 underline-offset-4 transition-colors hover:decoration-amber-200;
   }
 }
 
 @layer utilities {
   .focus-ring {
-    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200;
   }
 
   .fade-up {

@@ -1,107 +1,69 @@
 "use client";
-
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const sections = [
   { id: "home", label: "Home" },
-  { id: "resume", label: "Resume" },
   { id: "publications", label: "Publications" },
+  { id: "education", label: "Education" },
   { id: "presentations", label: "Presentations" },
 ];
 
-type TabsProps = {
-  compact?: boolean;
-  className?: string;
-};
-
-export function Tabs({ compact = false, className }: TabsProps) {
-  const [active, setActive] = useState<string>("home");
-
+export function Tabs() {
+  const [active, setActive] = useState("home");
   useEffect(() => {
-    const elements = sections
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (!elements.length) return;
-
-    const offset = 140; // account for sticky header height
-    let ticking = false;
-
-    const updateFromScroll = () => {
-      const scrollPos = window.scrollY + offset;
-      let current = elements[0]?.id ?? "home";
-      for (const el of elements) {
-        if (el.offsetTop <= scrollPos) {
-          current = el.id;
-        } else {
-          break;
-        }
+    let frame = 0;
+    const update = () => {
+      const offset =
+        (document.querySelector("header")?.getBoundingClientRect().height ??
+          80) + 32;
+      let current = "home";
+      for (const section of sections) {
+        const element = document.getElementById(section.id);
+        if (element && element.getBoundingClientRect().top <= offset)
+          current = section.id;
       }
+      if (
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2
+      )
+        current = "presentations";
       setActive(current);
+      frame = 0;
     };
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        updateFromScroll();
-        ticking = false;
-      });
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    updateFromScroll();
-
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
-
-  const prefersReducedMotion = useMemo(
-    () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,
-    [],
-  );
-
-  const handleClick = (id: string) => (event: React.MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault();
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
-  };
-
   return (
-    <nav className={cn("flex items-center gap-2", className)} aria-label="Page tabs">
-      <div
-        className={cn(
-          "inline-flex items-center gap-1 rounded-full border border-white/5 bg-white/5 px-1.5 py-1 transition",
-          compact ? "border-white/10 bg-white/10 backdrop-blur" : "border-transparent",
-        )}
-      >
-        {sections.map((section) => {
-          const isActive = active === section.id;
-          return (
-            <button
-              key={section.id}
-              onClick={handleClick(section.id)}
-              className={cn(
-                "relative px-3 py-1 text-[11px] uppercase tracking-[0.18em] transition focus-ring",
-                "text-slate-400 hover:text-slate-100",
-                isActive && "text-amber-100",
-              )}
-            >
-              {section.label}
-              <span
-                className={cn(
-                  "absolute left-1/2 -bottom-1 h-[2px] w-5 -translate-x-1/2 rounded-full bg-amber-200 transition duration-200",
-                  isActive ? "opacity-100" : "opacity-0",
-                )}
-                aria-hidden
-              />
-            </button>
-          );
-        })}
-      </div>
+    <nav
+      aria-label="Main navigation"
+      className="flex w-full items-center justify-between gap-1 sm:w-auto sm:gap-5"
+    >
+      {sections.map(({ id, label }) => (
+        <a
+          key={id}
+          href={`#${id}`}
+          aria-current={active === id ? "location" : undefined}
+          className={cn(
+            "inline-flex min-h-11 items-center border-b text-xs no-underline transition-colors focus-ring sm:text-sm",
+            active === id
+              ? "border-amber-200/70 text-amber-100"
+              : "border-transparent text-slate-400 hover:text-slate-100",
+          )}
+        >
+          {label}
+        </a>
+      ))}
     </nav>
   );
 }

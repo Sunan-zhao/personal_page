@@ -10,6 +10,11 @@ import type { NextRequest } from "next/server";
  * actually used, so that is what we branch on here.
  */
 export function middleware(request: NextRequest) {
+  const isLocalDevelopment =
+    process.env.NODE_ENV === "development" &&
+    ["localhost", "127.0.0.1", "[::1]"].includes(request.nextUrl.hostname);
+  if (isLocalDevelopment) return NextResponse.next();
+
   if (request.nextUrl.protocol === "http:") {
     const url = request.nextUrl.clone();
     url.protocol = "https:";

@@ -10,37 +10,36 @@ const parseRepo = (href: string | undefined) => {
 };
 
 const repos = Array.from(
-  new Set(
-    [
-      // From publications (explicit repo field)
-      ...publicationEntries.flatMap((pub) =>
-        pub.links
-          .map((link) => link.repo)
-          .filter((repo): repo is string => Boolean(repo))
-          .map((repo) => repo.toLowerCase()),
-      ),
-      // From siteConfig featured projects (code/demo links)
-      ...siteConfig.featuredProjects
-        .map((p) => parseRepo(p.links.code))
-        .filter((repo): repo is string => Boolean(repo)),
-      // From siteConfig selected publications (code links)
-      ...siteConfig.selectedPublications
-        .map((p) => parseRepo(p.links.code))
-        .filter((repo): repo is string => Boolean(repo)),
-    ],
-  ),
+  new Set([
+    // From publications (explicit repo field)
+    ...publicationEntries.flatMap((pub) =>
+      pub.links
+        .map((link) => link.repo)
+        .filter((repo): repo is string => Boolean(repo))
+        .map((repo) => repo.toLowerCase()),
+    ),
+    // From siteConfig featured projects (code/demo links)
+    ...siteConfig.featuredProjects
+      .map((p) => parseRepo(p.links.code))
+      .filter((repo): repo is string => Boolean(repo)),
+  ]),
 );
 
 export const revalidate = 0; // always fresh
 
 export async function GET() {
   const token = process.env.GITHUB_TOKEN;
-  const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+  };
   if (token) headers.Authorization = `Bearer ${token}`;
 
   const results = await Promise.allSettled(
     repos.map(async (repo) => {
-      const resp = await fetch(`https://api.github.com/repos/${repo}`, { headers, cache: "no-store" });
+      const resp = await fetch(`https://api.github.com/repos/${repo}`, {
+        headers,
+        cache: "no-store",
+      });
       if (!resp.ok) throw new Error(`Failed ${repo}`);
       const data = await resp.json();
       return { repo, stars: data.stargazers_count as number };

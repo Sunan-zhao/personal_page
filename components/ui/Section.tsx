@@ -16,26 +16,35 @@ type SectionHeadingProps = {
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-32", className)}>
+    <section id={id} className={cn("scroll-mt-36 sm:scroll-mt-28", className)}>
       {children}
     </section>
   );
 }
 
-export function SectionHeading({ title, accentWidth = "w-12", size = "lg", className }: SectionHeadingProps) {
+export function SectionHeading({
+  title,
+  accentWidth = "w-12",
+  size = "lg",
+  className,
+}: SectionHeadingProps) {
   const sizeClass =
     size === "lg"
-      ? "text-2xl"
+      ? "text-[25px] tracking-[-0.025em]"
       : size === "md"
-        ? "text-xl"
+        ? "text-xl tracking-tight"
         : "text-sm font-semibold uppercase tracking-[0.22em] text-slate-300";
 
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <h2 className={cn(sizeClass, size !== "sm" && "font-semibold text-white")}>{title}</h2>
+    <div className={cn("flex items-center gap-4", className)}>
+      <h2
+        className={cn(sizeClass, size !== "sm" && "font-semibold text-white")}
+      >
+        {title}
+      </h2>
       <span
         className={cn(
-          "h-[2px] rounded-full bg-gradient-to-r from-amber-300/90 to-amber-300/0",
+          "h-px rounded-full bg-amber-200/40",
           accentWidth,
           size === "sm" && "mt-[2px]",
         )}

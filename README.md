@@ -1,6 +1,6 @@
 # Personal Homepage (Next.js)
 
-Minimal single-page personal site built with Next.js (App Router) and Tailwind CSS. Content lives in a single file so you can edit text and links quickly.
+Sunan Zhao's academic homepage, built with Next.js (App Router) and Tailwind CSS. The page presents a profile, publications, education, and presentations.
 
 ## Getting Started
 
@@ -16,20 +16,33 @@ Minimal single-page personal site built with Next.js (App Router) and Tailwind C
 
 ## Editing Content
 
-All editable text, links, projects, and publications are in `content/site.ts`. Update placeholders (name, tagline, bio, links, location, project/publication entries) and the UI will reflect your changes.
+| Content                                                       | File                                 |
+| ------------------------------------------------------------- | ------------------------------------ |
+| Profile, contact links, education, presentations, update date | `content/site.ts`                    |
+| Publications, authors, covers, DOI/arXiv/GitHub links         | `content/publications.ts`            |
+| Page structure and section order                              | `app/page.tsx`                       |
+| Publication layout                                            | `components/blocks/Publications.tsx` |
+| Profile and portrait crop                                     | `components/blocks/Hero.tsx`         |
+| CV                                                            | `public/CV_Sunan_Zhao.pdf`           |
+
+Publications are rendered once from `content/publications.ts`. Journal papers retain their cover images; preprints appear in a separate group. GitHub star counts come from `/api/github-stars` and remain hidden until available.
+
+Space Grotesk is served locally from `public/fonts/space-grotesk-latin.woff2`, with its SIL Open Font License alongside it. Builds do not download fonts from Google.
 
 ## Deployment
 
-Deploy on Vercel:
+The production domain [sunanzhao.cfd](https://sunanzhao.cfd) is served by EdgeOne Pages. A separate Vercel deployment also exists. Updates pushed to `main` have been observed going live automatically on the production domain; the exact EdgeOne dashboard settings have not been inspected.
 
-1. Push this project to a Git repository (GitHub/GitLab/Bitbucket).
-2. In Vercel, create a new project from the repo.
-3. Framework preset: **Next.js**. The default build command (`next build`) and output directory (`.next`) work.
-4. After deployment, update any absolute URLs if you add them to metadata.
+1. Review the scoped diff and run `npm run lint` and `npm run build`.
+2. Preview the affected content and desktop/mobile layouts.
+3. Commit and push the approved changes to `Sunan-zhao/personal_page` on `main`.
+4. Wait for deployment, then confirm the actual changes at `https://sunanzhao.cfd`. A successful Vercel status alone does not verify the production domain.
+
+The development server permits HTTP on localhost. Production middleware continues to redirect HTTP to HTTPS. Never commit credentials; the stars endpoint can optionally use a server-side `GITHUB_TOKEN` environment variable.
 
 ## Tech Stack
 
 - Next.js 14 (App Router, TypeScript)
 - Tailwind CSS
 - ESLint + Prettier
-- Content-first structure with no external data sources
+- File-based content, with GitHub's API for repository star counts

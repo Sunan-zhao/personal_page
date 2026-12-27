@@ -1,12 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { siteConfig } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "../public/fonts/space-grotesk-latin.woff2",
+  weight: "300 700",
+  style: "normal",
+  adjustFontFallback: "Arial",
   variable: "--font-sans",
   display: "swap",
 });
